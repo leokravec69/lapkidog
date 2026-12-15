@@ -3,32 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Лапки DOG — как установить и пользоваться</title>
-<meta property="og:title" content="🐾 Лапки — дневник здоровья собаки и кошки">
-<meta property="og:description" content="Прививки, таблетки, вес и напоминания в одном приложении для iPhone и Android. Бесплатно и без интернета.">
+<title>Лапки DOG — как пользоваться</title>
+<meta property="og:title" content="Лапки DOG — дневник здоровья собаки">
+<meta property="og:description" content="Прививки, обработки, вес, рост, прогулки и напоминания в одном приложении для iPhone и Android. Бесплатно и без интернета.">
 <meta property="og:image" content="icon-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf5f0;--ink:#33231a;--muted:#8f7a6d;--accent:#a8481f;--soft:#f5e3d6}
+:root{--bg:#f8f4ed;--card:#fffdf8;--ink:#1f3022;--muted:#526052;--line:#d9ded1;--green:#2f4d34;--terra:#f0e2d6;--terraink:#713a27;--r:17px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
-.wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px}
-.hero{text-align:center;padding:10px 0 6px}
-.hero img{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px rgba(120,60,20,.25)}
-h1{font-size:32px;margin:14px 0 6px;letter-spacing:-.5px}
-.lead{color:var(--muted);margin:0 0 20px}
-.cta{display:block;background:var(--accent);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px;border-radius:16px;margin:16px 0 26px;font-size:18px}
-h2{font-size:22px;margin:30px 0 10px;letter-spacing:-.3px}
-.step{background:#fff;border-radius:20px;padding:16px 16px 14px 62px;margin:10px 0;position:relative;box-shadow:0 2px 12px rgba(120,80,50,.07)}
-.step::before{content:attr(data-n);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+html{background:#e6e6dc}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--ink);font:16px/1.5 "Manrope",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;box-shadow:0 0 70px rgba(47,77,52,.12);min-height:100vh}
+.wrap{padding:26px 22px 50px}
+.hero{text-align:center;padding:8px 0 4px}
+.hero img{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto 14px;border:1px solid var(--line)}
+h1{font-size:36px;line-height:1.05;letter-spacing:-1.7px;margin:0 0 8px;font-weight:800}
+.lead{color:var(--muted);margin:0 auto 20px;max-width:520px;font-size:15.5px}
+.cta{display:block;background:var(--green);color:#fff;text-align:center;text-decoration:none;font-weight:800;padding:14px 16px;border-radius:12px;margin:18px 0 8px;font-size:16px;min-height:48px}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 24px}
+h2{font-size:23px;line-height:1.15;letter-spacing:-.6px;margin:30px 0 10px;font-weight:800}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 13px 62px;margin:10px 0;position:relative}
+.step::before{content:attr(data-n);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:10px;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
 .step b{display:block;margin-bottom:2px}
-.step p{margin:2px 0 0;color:#5b483d;font-size:15.5px}
-.box{background:var(--soft);border-radius:18px;padding:14px 16px;margin:12px 0;font-size:15.5px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.feat div{background:#fff;border-radius:16px;padding:12px;font-size:14.5px;font-weight:600;box-shadow:0 2px 10px rgba(120,80,50,.06)}
-.feat div span{display:block;font-size:24px}
-kbd{background:#fff;border:1px solid #e6d8cc;border-radius:7px;padding:1px 7px;font:inherit;font-size:15px;white-space:nowrap}
-.foot{color:var(--muted);font-size:14px;text-align:center;margin-top:30px}
+.step p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:12px 0;font-size:14.5px}
+.box.attention{background:var(--terra);border-color:#e6cfbd;color:var(--terraink)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;font-size:14px;font-weight:700;line-height:1.3}
+.feat div span{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:8px}
+kbd{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:1px 7px;font:inherit;font-size:14px;white-space:nowrap}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:30px;line-height:1.5}
+@media(max-width:420px){.feat{grid-template-columns:1fr}.wrap{padding:20px 16px 40px}h1{font-size:32px}}
 </style>
 <!-- Yandex.Metrika -->
 <script>
@@ -46,59 +53,61 @@ function goal(n){try{ym(window.YM_ID,'reachGoal',n)}catch(e){}}
 <body><div class="wrap">
 
 <div class="hero">
-  <img src="icon-512.png" alt="">
-  <h1>Лапки 🐾</h1>
-  <p class="lead">Дневник здоровья собаки и кошки для iPhone и Android. Прививки, обработки, таблетки, вес и напоминания в одном месте. Бесплатно, без регистрации, работает без интернета.</p>
+  <img src="icon-512.png" alt="Лапки DOG">
+  <h1>Лапки DOG</h1>
+  <p class="lead">Дневник здоровья собаки для iPhone и Android. Прививки, обработки, таблетки, вес, рост, прогулки и напоминания — в одном месте. Бесплатно, без регистрации, работает без интернета.</p>
 </div>
 
 <div class="feat">
-  <div><span>💉</span>Прививки и обработки по графику</div>
-  <div><span>📅</span>Календарь, как в «Дневнике цикла»</div>
-  <div><span>🔔</span>Напоминания в календаре телефона</div>
-  <div><span>🐶🐱</span>Несколько питомцев сразу</div>
+  <div><span>01</span>Прививки и обработки по графику</div>
+  <div><span>02</span>Календарь и ближайшие дела</div>
+  <div><span>03</span>Напоминания в календаре телефона</div>
+  <div><span>04</span>Забота о питомце каждый день</div>
 </div>
 
-<a class="cta" href="./" onclick="goal('help_cta')" style="font-size:20px;padding:18px;box-shadow:0 10px 24px rgba(168,72,31,.35)">📲 Открыть и установить приложение</a>
-<p style="text-align:center;color:var(--muted);font-size:14px;margin:-16px 0 22px">Внутри приложения нажмите «Установить на экран» — оно подскажет, что делать</p>
+<a class="cta" href="./" onclick="goal('help_cta')">Открыть приложение</a>
+<p class="hint">Внутри приложения нажмите «Установить на экран» — оно подскажет, что делать</p>
 
-<h2>📲 Установка на iPhone (1 минута)</h2>
-<div class="step" data-n="1"><b>Откройте ссылку в Safari</b><p>Именно в Safari, а не внутри Telegram или WhatsApp. Если ссылка открылась в мессенджере, нажмите «⋯» или значок компаса и выберите «Открыть в Safari».</p></div>
+<h2>Установка на iPhone</h2>
+<div class="step" data-n="1"><b>Откройте ссылку в Safari</b><p>Именно в Safari, а не внутри Telegram или WhatsApp. Если ссылка открылась в мессенджере, нажмите «⋯» и выберите «Открыть в Safari».</p></div>
 <div class="step" data-n="2"><b>Нажмите «Поделиться»</b><p>Это квадрат со стрелкой вверх внизу экрана (на новых iPhone он может быть в меню «⋯»).</p></div>
-<div class="step" data-n="3"><b>Выберите «На экран Домой» → «Добавить»</b><p>Прокрутите меню вниз, если не видите этот пункт. На экране появится иконка «Лапки».</p></div>
+<div class="step" data-n="3"><b>Выберите «На экран Домой» → «Добавить»</b><p>Прокрутите меню вниз, если не видите этот пункт. На экране появится иконка «Лапки DOG».</p></div>
 <div class="step" data-n="4"><b>Откройте приложение с иконки</b><p>В первый раз — при включённом интернете, чтобы приложение сохранилось в телефон. Дальше оно работает без сети.</p></div>
 
-<h2>🤖 Установка на Android (1 минута)</h2>
+<h2>Установка на Android</h2>
 <div class="step" data-n="1"><b>Откройте ссылку в Chrome</b><p>Если ссылка открылась внутри мессенджера, нажмите «⋮» и выберите «Открыть в Chrome».</p></div>
 <div class="step" data-n="2"><b>Нажмите «⋮» → «Установить приложение»</b><p>Пункт может называться «Добавить на главный экран». Иногда Chrome сам показывает внизу кнопку «Установить».</p></div>
-<div class="step" data-n="3"><b>Откройте «Лапки» с главного экрана</b><p>В первый раз — с интернетом. Дальше приложение работает без сети.</p></div>
+<div class="step" data-n="3"><b>Откройте «Лапки DOG» с главного экрана</b><p>В первый раз — с интернетом. Дальше приложение работает без сети.</p></div>
 
-<a class="cta" href="./" onclick="goal('help_cta')">📲 Установить «Лапки»</a>
+<a class="cta" href="./" onclick="goal('help_cta')">Установить «Лапки DOG»</a>
 
-<h2>🐾 Первый запуск</h2>
-<div class="step" data-n="1"><b>«Добавить питомца»</b><p>Выберите собаку или кошку, добавьте фото, кличку, породу и дату рождения. Выберите цвет приложения — у каждого питомца он свой.</p></div>
-<div class="step" data-n="2"><b>Перенесите записи из ветпаспорта</b><p>Нажмите большую кнопку <kbd>＋</kbd> внизу → выберите тип (прививка, клещи, глисты…) → «Уже сделано» → дату. Под названием есть готовые препараты — нажмите на нужный, и интервал повтора подставится сам.</p></div>
+<h2>Первый запуск</h2>
+<div class="step" data-n="1"><b>«Добавить собаку»</b><p>Для начала достаточно клички. Породу, дату рождения и фото можно добавить позже.</p></div>
+<div class="step" data-n="2"><b>Перенесите записи из ветпаспорта</b><p>Нажмите <b>«Запись»</b> внизу → выберите тип (прививка, клещи, гельминты…) → «Уже сделано» → дату. Под названием есть готовые препараты — нажмите на нужный, и интервал повтора подставится сам.</p></div>
 <div class="step" data-n="3"><b>Поставьте повтор</b><p>Например, таблетка от клещей «раз в 35 дней». Приложение само посчитает следующую дату и покажет её на главной.</p></div>
 
-<h2>✅ Каждый день</h2>
-<div class="step" data-n="1"><b>Главный экран</b><p>Кольцо показывает, сколько дней до ближайшей процедуры. «Защита» — сколько ещё действует обработка от клещей, глистов и прививка: зелёный — всё хорошо, оранжевый — скоро, красный — просрочено.</p></div>
-<div class="step" data-n="2"><b>Сделали процедуру — «✓ Сделано»</b><p>Запись попадёт в журнал, а следующая дата посчитается автоматически. Питомец гавкнет или мяукнет 🙂</p></div>
-<div class="step" data-n="3"><b>Прогулки и вес</b><p>Нажимайте лапки 🐾 после прогулок (у кошек — клубки 🧶 после игр). Вес вносите раз в месяц — увидите график.</p></div>
+<h2>Каждый день</h2>
+<div class="step" data-n="1"><b>«Ждут отметки» и «Ближайшее»</b><p>Здесь видно ближайшее дело. Нажмите на карточку, чтобы отметить «Сделали» или перенести дату.</p></div>
+<div class="step" data-n="2"><b>«Забота о питомце»</b><p>Отметьте, как прошёл день: прогулка, настроение, нос, аппетит, приёмы пищи, вода, стул, активность. В конце есть тихая кнопка «Что-то не так» — для тревожных признаков и подсказки, когда звонить врачу.</p></div>
+<div class="step" data-n="3"><b>Вес, рост и прогулки</b><p>Вес и рост в холке вносите в разделе «Журнал»; прогулки — на главной. История и графики сохраняются.</p></div>
+<div class="step" data-n="4"><b>День записан</b><p>Когда все ответы отмечены, приложение показывает индекс счастья и историю счастливой жизни.</p></div>
 
-<h2>🔔 Напоминания</h2>
-<div class="step" data-n="1"><b>Вкладка «Питомец» → «Добавить в Календарь»</b><p>На iPhone откроется список событий — нажмите «Добавить все». На Android скачается файл — откройте его и выберите «Google Календарь». Календарь напомнит за день и в день процедуры. Время напоминания выбирается там же.</p></div>
-<div class="step" data-n="2"><b>Добавили новые записи — повторите</b><p>Календарь не обновляется сам, поэтому после новых планов снова нажмите «Добавить в Календарь».</p></div>
-<div class="box">Не видите события в Календаре? При добавлении выберите основной календарь (обычно «Календарь» или iCloud) и проверьте, что он включён в Календаре → «Календари».<br><br>Если список событий не открылся, нажмите «Сохранить файл» → «Сохранить в Файлы», затем откройте файл в приложении «Файлы» и нажмите «Добавить все».</div>
+<h2>Напоминания</h2>
+<div class="step" data-n="1"><b>Профиль → «Напоминания»</b><p>Выберите время и «Напомнить заранее» — за 1–7 дней. Затем нажмите «Добавить в Календарь».</p></div>
+<div class="step" data-n="2"><b>Добавьте события в календарь</b><p>На iPhone откроется список — нажмите «Добавить все». На Android скачается файл — откройте его и выберите «Google Календарь».</p></div>
+<div class="step" data-n="3"><b>После новых записей — повторите</b><p>Календарь не обновляется сам. Добавили новое дело — снова нажмите «Добавить в Календарь».</p></div>
+<div class="box attention">Не видите события? При добавлении выберите основной календарь (обычно «Календарь» или iCloud) и проверьте, что он включён в Календаре → «Календари».</div>
 
-<h2>🐶🐱 Несколько питомцев</h2>
-<div class="step" data-n="1"><b>Кнопка ＋ в верхней ленте</b><p>Добавьте ещё собаку или кошку. Переключайтесь между ними, нажимая на аватарки вверху. У каждого свои записи, календарь и цвет.</p></div>
-<div class="step" data-n="2"><b>Фото на иконке (iPhone)</b><p>При установке на иконке будет фото и кличка питомца, который выбран в этот момент. На Android иконка всегда «Лапки». Хотите другое фото — выберите питомца и установите иконку заново (см. «Резервная копия» ниже, чтобы не потерять данные).</p></div>
+<h2>Несколько собак</h2>
+<div class="step" data-n="1"><b>«＋ Питомец»</b><p>Добавьте вторую собаку. В карточке на главной фото всех собак собираются в общий коллаж.</p></div>
+<div class="step" data-n="2"><b>«Питомец»</b><p>Если собак несколько, кнопка открывает список — выберите нужную. Если собака одна, кнопка сразу открывает профиль.</p></div>
 
-<h2>💾 Резервная копия</h2>
-<div class="box"><b>Важно:</b> данные хранятся только в вашем телефоне. Если удалить иконку с экрана «Домой», данные удалятся вместе с ней.</div>
+<h2>Резервная копия</h2>
+<div class="box attention"><b>Важно:</b> данные хранятся только в вашем телефоне. Если удалить иконку с экрана «Домой», данные удалятся вместе с ней.</div>
 <div class="step" data-n="1"><b>Раз в месяц: «Питомец» → «Сохранить копию»</b><p>Сохраните файл в «Файлы» или отправьте себе в мессенджер.</p></div>
-<div class="step" data-n="2"><b>Новый телефон или второй хозяин</b><p>Установите приложение → «Восстановить из копии» (или «Питомец» → «Загрузить») → выберите файл. Все питомцы и записи появятся.</p></div>
+<div class="step" data-n="2"><b>Новый телефон</b><p>Установите приложение → «Восстановить из копии» → выберите файл. Все собаки и записи появятся.</p></div>
 
-<a class="cta" href="https://t.me/praktikiai" style="background:#229ED9">✈️ Новости и обновления — в Telegram</a>
-<p class="foot">Данные о питомцах хранятся только в вашем телефоне. Сайт собирает обезличенную статистику посещений (Яндекс Метрика), чтобы я понимал, сколько людей пользуется приложением.<br><br>Интервалы в шаблонах ориентировочные — схему прививок и обработок уточняйте у вашего ветеринара.<br><br>🐾 Лапки</p>
+<a class="cta" href="https://t.me/praktikiai">Новости и обновления — в Telegram</a>
+<p class="foot">Данные о питомцах хранятся только в вашем телефоне. Сайт собирает обезличенную статистику посещений (Яндекс Метрика), чтобы понимать, сколько людей пользуется приложением.<br><br>Интервалы в шаблонах ориентировочные — схему прививок и обработок уточняйте у вашего ветеринара.<br><br>Лапки DOG</p>
 </div></body>
 </html>

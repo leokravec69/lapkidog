@@ -830,7 +830,7 @@ function badge(dt){const n=diff(today(),dt);
   if(n===1)return `<span class="badge b-soon">завтра</span>`;if(n<=7)return `<span class="badge b-soon">через ${n} дн.</span>`;return `<span class="badge b-ok">через ${n} дн.</span>`}
 const icon=c=>`<div class="ic" style="background:color-mix(in srgb,${CATS[c].c} 13%,#fffdf9);color:${CATS[c].c}">${ICO[c]||''}</div>`;
 const petIcon=p=>p.photo?`<img src="${p.photo}" alt="">`:SPECIES[p.species].i;
-function applyTheme(){document.documentElement.style.setProperty('--accent','#0f2a3d')}
+function applyTheme(){document.documentElement.style.setProperty('--accent','#2f4d34')}
 
 /* ============ ЭКРАНЫ ============ */
 let tab='home',calMonth=new Date(),selDay=today(),logFilter='all';
@@ -844,6 +844,7 @@ function render(){
   document.getElementById('view').innerHTML={home:homeV,cal:calV,log:logV,pet:petV,walk:walkV,groom:groomV}[tab]();;if(tab==='walk')setTimeout(wkDrawMap,60);
 }
 function switchPet(id){S.current=id;save();render();window.scrollTo(0,0)}
+function openPetSwitch(){if(S.pets.length<2){tab='pet';render();window.scrollTo(0,0);return}sheet(`<h3>Питомцы</h3><p class="note" style="margin:-4px 0 6px">Выберите собаку</p>${S.pets.map((p,i)=>`<button class="v3-event" style="width:100%;border:0;background:none;text-align:left" onclick="switchPet('${p.id}');closeSheet()"><div class="v3-date"><strong>${i+1}</strong></div><div class="grow"><b>Питомец ${i+1}</b><span class="s">${esc(p.breed||SPECIES[p.species].n)}</span></div><span class="chev">›</span></button>`).join('')}`)}
 
 /* --- Онбординг --- */
 let OB={step:0,pet:null};
@@ -883,7 +884,7 @@ function homeV(){
     </div>
     <div class="v3-prof-photo" onclick="event.stopPropagation();photoTarget='${p.id}';document.getElementById('photoIn').click()">${heroCollage()}</div>
   </div>
-  <div class="seg"><button class="pet on" onclick="tab='pet';render();scrollTo(0,0)"><span class="mini">${ICO2.dog}</span>Питомец</button><button class="addpet" onclick="openPetForm()">＋ Питомец</button></div>
+  <div class="seg"><button class="pet on" onclick="openPetSwitch()"><span class="mini">${ICO2.dog}</span>Питомец</button><button class="addpet" onclick="openPetForm()">＋ Питомец</button></div>
   ${dueCard(up)}${dayCard()}${happyCard()}
   ${installBanner()}
   <div class="wgrid">${wNext(p,up)}${wHuman(p)}${wProtect(p)}${wWalks(p)}${wWeight(p)}${wHeight(p)}${wBday(p)}${wTip(p)}</div>
@@ -1530,21 +1531,7 @@ function buildICS(){const p=P();const up=upcoming(p).filter(u=>u.date>=addDays(t
 /* ============ ИКОНКА С ФОТО ПИТОМЦА ============ */
 // iPhone берёт иконку в момент «На экран Домой» — подставляем фото выбранного питомца
 let iconKey='';
-function updateIcon(){
-  const p=P();if(!p)return;const key=p.id+p.theme+(p.photo?p.photo.length:0)+p.species;if(key===iconKey)return;iconKey=key;
-  const S2=180,c=document.createElement('canvas');c.width=c.height=S2;const g=c.getContext('2d');
-  const gr=g.createLinearGradient(0,0,S2,S2);gr.addColorStop(0,p.theme);gr.addColorStop(1,'#2a1a10');g.fillStyle=p.theme;g.fillRect(0,0,S2,S2);
-  const draw=()=>{try{const url=c.toDataURL('image/png');document.getElementById('touchIcon').href=url;
-    // название под иконкой = кличка питомца
-    document.getElementById('appTitle').content=p.name;document.title=p.name+' — Лапки DOG';
-    if(!IOS)return;
-    const m={name:p.name+' — Лапки DOG',short_name:p.name,start_url:location.pathname.replace(/[^/]*$/,''),display:'standalone',background_color:'#faf5f0',theme_color:p.theme,icons:[{src:url,sizes:'180x180',type:'image/png'}]};
-    const ml=document.getElementById('manifestLink');if(ml.dataset.blob)URL.revokeObjectURL(ml.dataset.blob);const bu=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));ml.href=bu;ml.dataset.blob=bu}catch(e){}};
-  if(p.photo){const im=new Image();im.onload=()=>{g.drawImage(im,0,0,S2,S2);
-      g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.arc(S2-30,S2-30,22,0,7);g.fill();g.font='26px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('🐾',S2-30,S2-28);draw()};im.src=p.photo}
-  else{g.font='110px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(SPECIES[p.species].i,S2/2,S2/2+6);draw()}
-}
-/* ============ УСТАНОВКА НА ЭКРАН ============ */
+function updateIcon(){const at=document.getElementById('appTitle');if(at)at.content='Лапки DOG';document.title='Лапки DOG — дневник здоровья собаки';} /* ============ УСТАНОВКА НА ЭКРАН ============ */
 const STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const IN_APP=/Instagram|FBAN|FBAV|Telegram|VKClient|Line\//i.test(navigator.userAgent)||(IOS&&!/Safari/i.test(navigator.userAgent));
 let deferredPrompt=null;
