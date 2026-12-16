@@ -1625,5 +1625,8 @@ if(location.hash.startsWith('#topicker')){const h=location.hash.slice(9);locatio
   });
 })();
 </script>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+</script>
 </body>
 </html>
