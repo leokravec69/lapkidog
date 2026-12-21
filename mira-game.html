@@ -122,7 +122,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-height:640px){#court .card p{margin:2px 0 4px}#court .card{top:21%}#court #goalN{display:none}#court .card button{padding:7px 12px}}
 #court #shelfN[hidden]~#soundN,#court:has(#shelfN[hidden]) #soundN{display:none}
 
-</style><style>body{background:#e8e1d5}#court::backdrop{background:transparent}</style></head><body data-game><dialog id="court" aria-label="Мира. Набей мяч носом">
+</style><style>body{background:#e8e1d5}#court::backdrop{background:transparent}</style><link rel="stylesheet" href="/assets/consent.css?v=20261221">
+<script src="/assets/analytics.js?v=20261221" defer></script>
+<script src="/assets/consent.js?v=20261221" defer></script>
+</head><body data-game><dialog id="court" aria-label="Мира. Набей мяч носом">
 <div class="bar"><button aria-label="Выйти из игры" id="leaveN" aria-label="Выйти">×</button><button aria-label="Пауза" id="pauseN" aria-label="Пауза" hidden>Ⅱ</button></div>
 <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="skyN" x2="0" y2="1"><stop stop-color="#bcd9d6"/><stop offset=".7" stop-color="#fff3d9"/></linearGradient>
@@ -141,7 +144,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <g id="orbN" stroke-width="2.4"><circle r="17" fill="url(#ballN)" stroke="#773c29"/><path d="M-15-7Q0-1 -9 14M15 7Q0 1 9-14" stroke="#fff1d2" fill="none"/></g>
 <g id="controlN"><rect y="538" width="400" height="62" fill="#124733"/><text x="200" y="575" fill="#fff9ec" font-size="16" text-anchor="middle">←　 Веди пальцем здесь　 →</text></g>
 <text id="badgeN" x="200" y="575" text-anchor="middle" fill="white" font-size="16" opacity="0" stroke="#124733" stroke-width="13" paint-order="stroke"></text></svg>
-<div class="card"><div id="goalN"></div><strong id="headlineN">Носом вверх!</strong><p id="hintN">Подведи нос Миры под мяч.<br>Край носа отправит мяч вбок.</p><button id="startN">Начать игру</button></div>
+<div class="card"><div id="goalN"></div><strong id="headlineN">Носом вверх!</strong><p id="hintN">Подведи нос Миры под мяч.<br>Край носа отправит мяч вбок.</p><button id="startN">Начать игру</button><a href="https://lapkidoc.ru/privacy.html" style="display:inline-block;margin-top:10px;font-size:13px;color:#124733;text-decoration:underline">Политика данных</a></div>
 <button id="soundN"></button><button id="shelfN">Награды</button><section id="albumN" hidden><svg id="cupN" hidden style="width:60px;margin:auto" viewBox="0 0 64 64"><path fill="#f3bd46" stroke="#80512c" stroke-width="3" d="M17 11H4Q4 33 24 31M47 11H60Q60 33 40 31M14 6H50Q50 34 35 38V49L47 53V58H17V53L29 49V38Q14 34 14 6Z"/><path fill="#fff3cd" d="M32 10L35 17L43 17L37 22L39 30L32 25L25 30L27 22L21 17L29 17Z"/></svg><strong>Коллекция Миры</strong><p>Выбери открытый мяч. Числа показывают нужную серию.</p><div id="itemsN"></div><button id="backN">Назад</button></section></dialog>
 <script>const faces=['Спокойствие','Любопытство','Удивление','Прищур','Радость','Озорство','Нежность','Ожидание','Восторг','Усталость','Дрёма','Сон']
 // eye closure, brow lift, near/far ear, smile, jaw, gaze, head tilt
